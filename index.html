@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>模拟城市大作战 · SIM CITY BLITZ</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+    <div id="damage-vignette"></div>
+
+    <!-- ==================== In-game HUD ==================== -->
+    <div id="hud" class="hidden">
+      <div class="hud-tl">
+        <div class="brand">
+          <div class="brand-mark">SB</div>
+          <div>
+            <div class="brand-title">晴翠爆破行动</div>
+            <div class="brand-sub">SIM CITY BLITZ · PROTOTYPE 01</div>
+          </div>
+        </div>
+        <div class="panel objective-panel">
+          <div class="panel-label"><span class="dot"></span> 拆迁挑战</div>
+          <div class="objective-row"><span>目标积分</span><b id="objective-goal">22,000</b></div>
+          <div class="objective-row big"><span>剩余时间</span><b id="objective-time">03:00</b></div>
+          <div class="objective-status" id="objective-status">等待第一发榴弹</div>
+          <div class="bar objective"><i id="objective-fill"></i></div>
+        </div>
+        <div id="mp-leaderboard" class="panel mp-panel hidden">
+          <div class="panel-label"><span class="dot"></span> 多人竞技 · 实时排名</div>
+          <div id="mp-rank-list" class="rank-list"></div>
+          <div id="mp-self-rank" class="mp-self-rank">你的排名：--</div>
+        </div>
+      </div>
+
+      <div class="hud-top-center">
+        <div id="compass">
+          <div class="compass-window"><div id="compass-strip"></div></div>
+          <div class="compass-pointer"></div>
+          <div id="compass-heading">N · 000°</div>
+        </div>
+      </div>
+
+      <div id="target-info" class="hidden">
+        <div class="target-name" id="target-name">目标</div>
+        <div class="target-meta"><span id="target-state">完好</span><span id="target-dist">0 m</span></div>
+        <div class="bar target"><i id="target-fill"></i></div>
+      </div>
+
+      <div class="hud-tr">
+        <div class="panel stats-panel">
+          <div class="score-block">
+            <div class="panel-label">拆迁积分</div>
+            <div id="stat-score">0</div>
+            <div id="combo-chip" class="combo-chip hidden">连击 ×1.0</div>
+          </div>
+          <div class="stat-grid">
+            <div><span>城市破坏度</span><b id="stat-progress">0.0%</b></div>
+            <div><span>已摧毁对象</span><b id="stat-destroyed">0</b></div>
+          </div>
+          <div class="bar progress"><i id="progress-fill"></i></div>
+          <div class="mini-title">关键地标</div>
+          <div id="landmark-list" class="landmark-list"></div>
+          <div class="minimap-wrap">
+            <canvas id="minimap" width="336" height="336"></canvas>
+            <div class="minimap-label">晴翠市 · 中央城区</div>
+            <div class="minimap-north">N</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="crosshair">
+        <span class="ch ch-v ch-top"></span>
+        <span class="ch ch-v ch-bottom"></span>
+        <span class="ch ch-h ch-left"></span>
+        <span class="ch ch-h ch-right"></span>
+        <span class="ch-dot"></span>
+        <span id="hitmarker"></span>
+      </div>
+      <div id="reload-hint" class="hidden"><span class="spinner-dot"></span> 装填中 · <b id="reload-hint-pct">0%</b></div>
+
+      <div class="hud-bl">
+        <div class="panel player-panel">
+          <div class="player-row"><span class="label">稳定度</span><b id="health-text">100</b></div>
+          <div class="bar health"><i id="health-fill"></i></div>
+          <div class="mode-row">
+            <span class="mode-tag" id="mode-tag">单发</span>
+            <span id="mode-desc">稳定节奏 · 单发点射</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-br">
+        <div class="panel weapon-panel">
+          <div class="weapon-head">
+            <span id="weapon-name">MGL-6 转轮榴弹发射器</span>
+            <span id="weapon-tag">HE · 6</span>
+          </div>
+          <div class="ammo-row">
+            <div id="ammo-pips"></div>
+            <div class="reserve">/ ∞</div>
+          </div>
+          <div class="reload-row">
+            <span id="reload-text">就绪</span>
+            <div class="bar reload"><i id="reload-fill"></i></div>
+          </div>
+          <div class="upgrade-row">
+            <span class="upgrade-badge" id="upgrade-level">Lv.1</span>
+            <span class="upgrade-name" id="upgrade-name">原型机</span>
+            <span class="upgrade-next" id="upgrade-next">下一级 1,200</span>
+          </div>
+          <div class="bar upgrade"><i id="upgrade-fill"></i></div>
+        </div>
+      </div>
+
+      <div id="key-hints">
+        <span><kbd>左键</kbd> 发射</span>
+        <span><kbd>右键</kbd> 瞄准</span>
+        <span><kbd>R</kbd> 装填</span>
+        <span><kbd>F</kbd> 射击节奏</span>
+        <span><kbd>Shift</kbd> 冲刺</span>
+        <span><kbd>Space</kbd> 跳跃</span>
+        <span><kbd>M</kbd> 静音</span>
+      </div>
+
+      <div id="toasts"></div>
+      <div id="fps">-- FPS</div>
+    </div>
+
+    <!-- ==================== Start screen ==================== -->
+    <div id="start-overlay" class="overlay cover hidden-until-ready">
+      <div class="start-shell">
+        <div class="start-hero">
+          <div class="kicker"><span class="kicker-line"></span> FIRST-PERSON GRENADE PROTOTYPE <span class="kicker-badge">2026</span></div>
+          <h1>模拟城市<span>大作战</span></h1>
+          <div class="title-en">SIM CITY BLITZ</div>
+          <p class="lead">手持 <b>MGL-6 转轮榴弹发射器</b>，走进阳光下的晴翠市中央城区。高楼、住宅、咖啡厅、便利店、公路、高速公路、高架桥、消防栓与满城绿植，全部可以被你的榴弹改写。</p>
+
+          <div class="feature-tags">
+            <span>可破坏城市</span><span>三级破坏状态</span><span>连锁爆炸</span><span>180 秒拆迁挑战</span>
+          </div>
+
+          <div class="upgrade-hint">
+            <span class="upgrade-hint-badge">武器强化</span>
+            <span>破坏积分越高，武器自动升级：<b>快速装填 → 高爆战斗部 → 八发转轮 → 过载模式</b></span>
+          </div>
+
+          <div class="challenge-card">
+            <div class="challenge-head"><span class="challenge-badge">目标挑战</span><span class="challenge-time">180 秒 · 22,000 分</span></div>
+            <p>第一发榴弹发射后开始计时。打碎建筑、炸塌高架、掀翻路面、放倒树木都能得分；连续破坏会累积连击倍率。红色油桶与受损车辆会引发连锁爆破。</p>
+            <div class="challenge-goals">
+              <span>① 晴翠中心</span><span>② 云栖公寓</span><span>③ 暖阳咖啡厅</span><span>④ 中央高架桥</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-side">
+          <div class="control-card panel">
+            <div class="panel-label"><span class="dot"></span> 操作说明</div>
+            <div class="control-grid">
+              <div class="ctrl"><kbd>鼠标左键</kbd><span>发射榴弹</span></div>
+              <div class="ctrl"><kbd>鼠标右键</kbd><span>按住瞄准</span></div>
+              <div class="ctrl"><kbd>R</kbd><span>装填 6 发转轮</span></div>
+              <div class="ctrl"><kbd>F / 1·2·3</kbd><span>切换射击节奏</span></div>
+              <div class="ctrl"><kbd>W A S D</kbd><span>移动</span></div>
+              <div class="ctrl"><kbd>Shift</kbd><span>冲刺</span></div>
+              <div class="ctrl"><kbd>Space</kbd><span>跳跃</span></div>
+              <div class="ctrl"><kbd>Esc</kbd><span>暂停 / 释放鼠标</span></div>
+            </div>
+            <div class="rhythm-row">
+              <span class="rhythm-chip"><b>单发</b> 稳定点射</span>
+              <span class="rhythm-chip"><b>三连发</b> 三发速射</span>
+              <span class="rhythm-chip"><b>速射</b> 按住连发</span>
+            </div>
+          </div>
+
+          <div class="start-actions">
+            <button id="btn-start" class="btn primary big">
+              <span class="btn-glint"></span>
+              <span class="btn-main">进入城市 · 开始爆破</span>
+              <span class="btn-sub">ENTER THE CITY</span>
+            </button>
+            <button id="btn-multiplayer" class="btn ghost big mp-btn">
+              <span class="btn-main">多人竞技 · 联机拆城</span>
+              <span class="btn-sub">ONLINE SCORE BATTLE · CREATE / JOIN ROOM</span>
+            </button>
+            <div class="start-note">
+              <span>推荐 Chrome / Edge 桌面浏览器 · 全屏游玩</span>
+              <span>所有贴图、模型、音效与特效均由本项目代码程序化生成</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="start-footer">
+        <span>晴翠市中央城区 · DISTRICT 07</span>
+        <span>THREE.JS WEBGL · 100% PROCEDURAL ASSETS</span>
+      </div>
+    </div>
+
+    <!-- ==================== Loading screen ==================== -->
+    <div id="loading-overlay" class="overlay">
+      <div class="loading-box">
+        <div class="loading-mark">SB</div>
+        <div class="loading-title">正在建造晴翠市</div>
+        <div class="loading-sub">GENERATING DISTRICT 07</div>
+        <div class="bar loading"><i id="loading-fill"></i></div>
+        <div id="loading-text">装载程序化贴图与音效…</div>
+      </div>
+    </div>
+
+    <!-- ==================== Pause screen ==================== -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal-card small">
+        <div class="kicker"><span class="kicker-line"></span> PAUSED</div>
+        <h2>已暂停</h2>
+        <p>鼠标已释放。点击下方按钮重新锁定视角并继续爆破。</p>
+        <div class="mini-controls">
+          <span><kbd>左键</kbd> 发射</span><span><kbd>右键</kbd> 瞄准</span><span><kbd>R</kbd> 装填</span><span><kbd>F</kbd> 节奏</span>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn primary">继续爆破</button>
+          <button id="btn-restart-pause" class="btn ghost">重新开始</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Result screen ==================== -->
+    <div id="result-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <div class="kicker" id="result-kicker"><span class="kicker-line"></span> CHALLENGE COMPLETE</div>
+        <h2 id="result-title">爆破成功</h2>
+        <p id="result-sub">你在 180 秒内完成了晴翠市拆迁挑战。</p>
+        <div class="result-stats">
+          <div><span id="result-label-1">最终积分</span><b id="result-score">0</b></div>
+          <div><span id="result-label-2">城市破坏度</span><b id="result-progress">0%</b></div>
+          <div><span id="result-label-3">已摧毁对象</span><b id="result-destroyed">0</b></div>
+          <div><span id="result-label-4">连锁引爆次数</span><b id="result-chain">0</b></div>
+        </div>
+        <div id="mp-result-ranking" class="mp-result-ranking hidden"></div>
+        <div class="result-actions">
+          <button id="btn-again" class="btn primary">再来一局</button>
+          <button id="btn-continue" class="btn ghost">继续自由破坏</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Multiplayer lobby ==================== -->
+    <div id="multiplayer-overlay" class="overlay hidden">
+      <div class="modal-card mp-card">
+        <div class="kicker"><span class="kicker-line"></span> MULTIPLAYER · SCORE BATTLE</div>
+        <h2>多人竞技</h2>
+        <p class="mp-lead">同一座晴翠市，各自独立战场。限时内<b>破坏积分最高者获胜</b>；积分越高，武器自动升级越快。所有玩家开局条件相同。</p>
+
+        <div id="mp-home">
+          <label class="field-label" for="mp-name">玩家昵称</label>
+          <input id="mp-name" class="text-input" maxlength="16" placeholder="爆破手" autocomplete="off" />
+          <div class="mp-join-row">
+            <div class="mp-join-col">
+              <button id="btn-mp-create" class="btn primary">创建房间</button>
+              <span class="mp-note">生成 5 位房间码，把房间码发给好友即可加入（最多 8 人）</span>
+            </div>
+            <div class="mp-join-col">
+              <label class="field-label" for="mp-room-code">输入房间码加入</label>
+              <div class="mp-code-row">
+                <input id="mp-room-code" class="text-input code-input" maxlength="5" placeholder="ABCDE" autocomplete="off" />
+                <button id="btn-mp-join" class="btn ghost">加入房间</button>
+              </div>
+            </div>
+          </div>
+          <div id="mp-home-status" class="mp-status">未连接 · 需要网络访问</div>
+        </div>
+
+        <div id="mp-room" class="hidden">
+          <div class="mp-room-head">
+            <div>
+              <div class="field-label">房间码</div>
+              <div class="room-code-display" id="mp-room-code-show">-----</div>
+            </div>
+            <div class="mp-room-head-right">
+              <span id="mp-role-tag" class="mp-role-tag">房主</span>
+              <button id="btn-mp-copy" class="btn ghost small-btn">复制房间码</button>
+            </div>
+          </div>
+          <div class="mp-room-grid">
+            <div>
+              <div class="mini-title">房间成员 <span id="mp-player-count">1/8</span></div>
+              <div id="mp-player-list" class="mp-player-list"></div>
+            </div>
+            <div>
+              <div class="mini-title">比赛设置</div>
+              <div class="mp-setting">
+                <label for="mp-duration">比赛时长</label>
+                <select id="mp-duration" class="select-input">
+                  <option value="60">60 秒</option>
+                  <option value="120" selected>120 秒</option>
+                  <option value="180">180 秒</option>
+                </select>
+              </div>
+              <p class="mp-rules">规则：<b>破坏积分最高者获胜</b>。你的爆炸只改变自己的城市，比分实时同步。武器随破坏积分自动升级；至少 2 人即可开始。</p>
+              <div id="mp-room-status" class="mp-status">等待玩家加入…</div>
+            </div>
+          </div>
+          <div class="mp-room-actions">
+            <button id="btn-mp-start" class="btn primary">开始比赛</button>
+            <button id="btn-mp-leave" class="btn ghost">离开房间</button>
+          </div>
+        </div>
+
+        <div id="mp-bottom-actions">
+          <button id="btn-mp-close" class="btn ghost">返回标题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Multiplayer ready gate ==================== -->
+    <div id="mp-gate-overlay" class="overlay hidden">
+      <div class="modal-card small mp-gate-card">
+        <div class="kicker"><span class="kicker-line"></span> MATCH READY</div>
+        <h2>比赛即将开始</h2>
+        <p id="mp-gate-desc">点击下方按钮锁定鼠标并进入战场。所有玩家就位后将同时开始比赛。</p>
+        <div id="mp-gate-status" class="mp-status">已就位 0 / 2</div>
+        <div class="modal-actions">
+          <button id="btn-mp-enter" class="btn primary big">进入战场</button>
+        </div>
+        <p class="mp-gate-note">比赛开始后若鼠标被释放，点击画面即可重新锁定。</p>
+      </div>
+    </div>
+
+    <!-- ==================== Error screen ==================== -->
+    <div id="error-overlay" class="overlay hidden">
+      <div class="modal-card small">
+        <div class="kicker"><span class="kicker-line"></span> LOAD ERROR</div>
+        <h2>游戏无法启动</h2>
+        <p id="error-text">请通过本地服务器打开本项目（双击“启动游戏.bat”或运行 python -m http.server）。</p>
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn primary">重新加载</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="lib/mqtt.min.js"></script>
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/audio.js"></script>
+  <script src="scripts/materials.js"></script>
+  <script src="scripts/models.js"></script>
+  <script src="scripts/effects.js"></script>
+  <script src="scripts/destruction.js"></script>
+  <script src="scripts/city.js"></script>
+  <script src="scripts/player.js"></script>
+  <script src="scripts/weapon.js"></script>
+  <script src="scripts/hud.js"></script>
+  <script src="scripts/multiplayer.js"></script>
+  <script src="scripts/mp-ui.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

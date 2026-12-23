@@ -1,0 +1,19 @@
+{
+  "name": "消防栓",
+  "description": "程序化建模的室外消火栓",
+  "collider": { "width": 0.8, "depth": 0.8, "height": 1.15 },
+  "parts": [
+    { "name": "base", "primitive": "cylinder", "radius": 0.31, "length": 0.12, "axis": "y", "pos": [0, 0.06, 0], "mat": "red_dark" },
+    { "name": "body", "primitive": "cylinder", "radius": 0.23, "length": 0.64, "axis": "y", "pos": [0, 0.44, 0], "mat": "red" },
+    { "name": "collar", "primitive": "cylinder", "radius": 0.29, "length": 0.08, "axis": "y", "pos": [0, 0.78, 0], "mat": "red_dark" },
+    { "name": "dome", "primitive": "icosahedron", "radius": 0.24, "detail": 2, "pos": [0, 0.84, 0], "scale": [1.0, 0.78, 1.0], "mat": "red" },
+    { "name": "top_nut", "primitive": "cylinder", "radius": 0.085, "length": 0.13, "axis": "y", "pos": [0, 1.03, 0], "mat": "steel" },
+    { "name": "cap_left", "primitive": "cylinder", "radius": 0.115, "length": 0.15, "axis": "x", "pos": [-0.3, 0.55, 0], "mat": "steel" },
+    { "name": "cap_right", "primitive": "cylinder", "radius": 0.115, "length": 0.15, "axis": "x", "pos": [0.3, 0.55, 0], "mat": "steel" },
+    { "name": "cap_front", "primitive": "cylinder", "radius": 0.135, "length": 0.14, "axis": "z", "pos": [0, 0.52, 0.26], "mat": "steel" },
+    { "name": "cap_front_nut", "primitive": "box", "size": [0.12, 0.12, 0.06], "pos": [0, 0.52, 0.36], "mat": "red_dark" },
+    { "name": "bolt_l", "primitive": "cylinder", "radius": 0.038, "length": 0.05, "axis": "x", "pos": [-0.385, 0.55, 0], "mat": "red_dark" },
+    { "name": "bolt_r", "primitive": "cylinder", "radius": 0.038, "length": 0.05, "axis": "x", "pos": [0.385, 0.55, 0], "mat": "red_dark" },
+    { "name": "band", "primitive": "cylinder", "radius": 0.238, "length": 0.035, "axis": "y", "pos": [0, 0.28, 0], "mat": "steel" }
+  ]
+}

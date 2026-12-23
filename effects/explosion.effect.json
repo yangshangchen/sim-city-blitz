@@ -1,0 +1,46 @@
+{
+  "name": "MGL 榴弹爆炸特效",
+  "radius": 8.5,
+  "power": 150,
+  "directBonus": 0.55,
+  "falloffPower": 1.25,
+  "cameraShake": 0.68,
+  "shakeRange": 42,
+  "selfDamage": 16,
+  "flash": { "count": 2, "size": [7, 13], "life": 0.14, "color": "#fff3cf" },
+  "fireballs": {
+    "count": 10,
+    "speedMin": 0.8,
+    "speedMax": 5.5,
+    "sizeMin": 2.2,
+    "sizeMax": 5.0,
+    "lifeMin": 0.30,
+    "lifeMax": 0.68,
+    "colors": ["#ffd06a", "#ff8a2a", "#ff5722"]
+  },
+  "smoke": {
+    "count": 20,
+    "speedMin": 0.6,
+    "speedMax": 4.0,
+    "sizeMin": 1.8,
+    "sizeMax": 4.6,
+    "lifeMin": 1.4,
+    "lifeMax": 3.2,
+    "colors": ["#3b3a39", "#55514d", "#6d6862"]
+  },
+  "sparks": {
+    "count": 46,
+    "speedMin": 6,
+    "speedMax": 19,
+    "sizeMin": 0.10,
+    "sizeMax": 0.30,
+    "lifeMin": 0.35,
+    "lifeMax": 1.05,
+    "gravity": -16
+  },
+  "debris": { "count": 16, "speedMin": 4, "speedMax": 13, "sizeMin": 0.12, "sizeMax": 0.6 },
+  "shockwave": { "sizeMin": 1.5, "sizeMax": 8.8, "life": 0.38 },
+  "light": { "color": "#ffb050", "intensity": 9, "distance": 28, "life": 0.38 },
+  "scorch": { "sizeMin": 2.2, "sizeMax": 4.8 },
+  "trail": { "color": "#ffb347", "life": 0.09 }
+}

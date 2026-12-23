@@ -1,0 +1,72 @@
+{
+  "name": "MGL-6 战场强化",
+  "description": "单人挑战与多人竞技均适用：本局破坏积分达到阈值时自动升级武器效果，每位玩家开局均为 Lv.1。",
+  "scoreSource": "本局破坏积分",
+  "levels": [
+    {
+      "level": 1,
+      "threshold": 0,
+      "name": "原型机",
+      "desc": "标准 6 发转轮 · 8.5 m 爆炸半径 · 150 威力",
+      "maxAmmo": 6,
+      "reloadSpeed": 1.0,
+      "damageMul": 1.0,
+      "radiusMul": 1.0,
+      "cooldownMul": 1.0,
+      "flashColor": "#fff4d2",
+      "aura": false
+    },
+    {
+      "level": 2,
+      "threshold": 1200,
+      "name": "快速装填",
+      "desc": "装填耗时 -29%（装填速度 +40%）",
+      "maxAmmo": 6,
+      "reloadSpeed": 1.4,
+      "damageMul": 1.0,
+      "radiusMul": 1.0,
+      "cooldownMul": 1.0,
+      "flashColor": "#fff4d2",
+      "aura": false
+    },
+    {
+      "level": 3,
+      "threshold": 4000,
+      "name": "高爆战斗部",
+      "desc": "爆炸半径 +18% · 爆炸威力 +15%",
+      "maxAmmo": 6,
+      "reloadSpeed": 1.4,
+      "damageMul": 1.15,
+      "radiusMul": 1.18,
+      "cooldownMul": 1.0,
+      "flashColor": "#ffe0a0",
+      "aura": false
+    },
+    {
+      "level": 4,
+      "threshold": 8000,
+      "name": "八发转轮",
+      "desc": "弹仓 6 → 8 发，枪身出现强化光晕",
+      "maxAmmo": 8,
+      "reloadSpeed": 1.4,
+      "damageMul": 1.15,
+      "radiusMul": 1.18,
+      "cooldownMul": 1.0,
+      "flashColor": "#ffe0a0",
+      "aura": true
+    },
+    {
+      "level": 5,
+      "threshold": 14000,
+      "name": "过载模式",
+      "desc": "爆炸半径 +30% · 威力 +35% · 射速 +25%",
+      "maxAmmo": 8,
+      "reloadSpeed": 1.4,
+      "damageMul": 1.35,
+      "radiusMul": 1.30,
+      "cooldownMul": 0.8,
+      "flashColor": "#bff4ff",
+      "aura": true
+    }
+  ]
+}

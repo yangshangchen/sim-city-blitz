@@ -1,0 +1,11 @@
+{
+  "name": "松柏",
+  "description": "程序化建模的锥形常绿树",
+  "parts": [
+    { "name": "trunk", "primitive": "cylinder", "radiusTop": 0.18, "radiusBottom": 0.34, "length": 4.6, "axis": "y", "pos": [0, 2.3, 0], "mat": "bark" },
+    { "name": "tier_1", "primitive": "cone", "radius": 1.85, "height": 2.5, "pos": [0, 2.9, 0], "mat": "leaf_a" },
+    { "name": "tier_2", "primitive": "cone", "radius": 1.48, "height": 2.3, "pos": [0, 4.1, 0], "mat": "leaf_b" },
+    { "name": "tier_3", "primitive": "cone", "radius": 1.08, "height": 2.1, "pos": [0, 5.25, 0], "mat": "leaf_a" },
+    { "name": "tier_4", "primitive": "cone", "radius": 0.68, "height": 1.75, "pos": [0, 6.25, 0], "mat": "leaf_c" }
+  ]
+}

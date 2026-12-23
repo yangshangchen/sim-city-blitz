@@ -1,0 +1,18 @@
+{
+  "name": "阔叶行道树",
+  "description": "程序化建模的阔叶树（树干、枝桠、六簇树冠）",
+  "parts": [
+    { "name": "trunk", "primitive": "cylinder", "radiusTop": 0.22, "radiusBottom": 0.42, "length": 3.5, "axis": "y", "pos": [0, 1.75, 0], "mat": "bark" },
+    { "name": "root_l", "primitive": "cylinder", "radiusTop": 0.13, "radiusBottom": 0.26, "length": 1.0, "axis": "y", "pos": [-0.42, 0.4, 0.05], "rot": [0, 0, 0.75], "mat": "bark" },
+    { "name": "root_r", "primitive": "cylinder", "radiusTop": 0.12, "radiusBottom": 0.22, "length": 0.9, "axis": "y", "pos": [0.38, 0.38, -0.04], "rot": [0.1, 0, -0.7], "mat": "bark" },
+    { "name": "branch_1", "primitive": "cylinder", "radiusTop": 0.08, "radiusBottom": 0.16, "length": 1.9, "axis": "y", "pos": [0.55, 3.25, 0.1], "rot": [0.1, 0, -0.72], "mat": "bark" },
+    { "name": "branch_2", "primitive": "cylinder", "radiusTop": 0.07, "radiusBottom": 0.15, "length": 1.8, "axis": "y", "pos": [-0.5, 3.2, -0.15], "rot": [-0.12, 0, 0.7], "mat": "bark" },
+    { "name": "branch_3", "primitive": "cylinder", "radiusTop": 0.06, "radiusBottom": 0.13, "length": 1.5, "axis": "y", "pos": [0.05, 3.4, 0.55], "rot": [0.75, 0, 0.0], "mat": "bark" },
+    { "name": "canopy_core", "primitive": "icosahedron", "radius": 1.72, "detail": 1, "pos": [0, 4.75, 0], "scale": [1.08, 0.9, 1.05], "mat": "leaf_a" },
+    { "name": "canopy_right", "primitive": "icosahedron", "radius": 1.32, "detail": 1, "pos": [1.35, 4.15, 0.3], "scale": [1.0, 0.82, 1.0], "mat": "leaf_b" },
+    { "name": "canopy_left", "primitive": "icosahedron", "radius": 1.28, "detail": 1, "pos": [-1.35, 4.3, -0.4], "scale": [1.0, 0.86, 1.0], "mat": "leaf_a" },
+    { "name": "canopy_top", "primitive": "icosahedron", "radius": 1.12, "detail": 1, "pos": [0.25, 5.65, -0.25], "scale": [1.0, 0.8, 1.0], "mat": "leaf_c" },
+    { "name": "canopy_front", "primitive": "icosahedron", "radius": 1.08, "detail": 1, "pos": [0.3, 4.2, 1.45], "scale": [1.0, 0.82, 1.0], "mat": "leaf_b" },
+    { "name": "canopy_back", "primitive": "icosahedron", "radius": 1.12, "detail": 1, "pos": [-0.35, 4.25, -1.42], "scale": [1.0, 0.8, 1.0], "mat": "leaf_c" }
+  ]
+}

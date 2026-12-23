@@ -1,0 +1,24 @@
+{
+  "name": "可破坏物状态与残骸参数",
+  "thresholds": { "light": 0.88, "partial": 0.5, "destroyed": 0.12 },
+  "stateNames": ["完好", "轻微受损", "局部破损", "完全摧毁"],
+  "stateScores": [0.0, 0.15, 0.45, 1.0],
+  "stateProgress": [0.0, 0.25, 0.65, 1.0],
+  "building": {
+    "partialFraction": 0.45,
+    "moduleGravity": 17.0,
+    "moduleBounce": 0.16,
+    "moduleDrag": 0.2,
+    "debrisPerModule": 3,
+    "dustPerImpact": 6,
+    "smokeLifePartial": 18.0,
+    "smokeLifeDestroyed": 26.0
+  },
+  "road": { "craterScale": 0.97, "rubbleCount": 9, "partialDrop": 0.035 },
+  "overpass": { "fallGravity": 14.0, "debrisCount": 14, "partialSag": 0.32, "partialTilt": 0.045 },
+  "tree": { "leafBurst": 20, "logCount": 5, "partialTilt": 0.16, "destroyedTilt": 1.38 },
+  "hydrant": { "waterRateLight": 9, "waterRatePartial": 20, "waterRateDestroyed": 36 },
+  "barrel": { "fuseMin": 0.28, "fuseMax": 0.46, "radius": 9.6, "power": 145, "score": 260 },
+  "vehicle": { "secondaryDelay": 0.55, "radius": 6.5, "power": 85 },
+  "scores": { "damageFactor": 0.12, "comboWindow": 4.0, "comboStep": 0.2, "comboMax": 3.0 }
+}
